@@ -1,0 +1,342 @@
+/**
+ * Fullscreen / New Tab Layout Overrides
+ * Extends popup.css with wide-screen adaptations
+ */
+
+/* ── Base overrides ────────────────────────────────────────── */
+
+html, body {
+    width: 100vw !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    overflow: hidden;
+}
+
+#app {
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+
+.fs-badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    background: rgba(123, 47, 247, 0.2);
+    border: 1px solid rgba(123, 47, 247, 0.4);
+    border-radius: 10px;
+    color: var(--accent-purple);
+    margin-left: 8px;
+}
+
+/* ── Navigation: wider tabs ───────────────────────────────── */
+
+#main-nav {
+    gap: 4px;
+    padding: 6px 20px;
+}
+
+.nav-tab {
+    padding: 7px 18px;
+    font-size: 12px;
+}
+
+.nav-tab span {
+    display: inline !important;
+}
+
+/* ── Main content fills viewport ──────────────────────────── */
+
+#main-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.tab-panel {
+    height: 100%;
+    overflow: hidden;
+}
+
+.tab-panel.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-content {
+    padding: 20px 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ── Dashboard: more columns ──────────────────────────────── */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 20px;
+    max-width: none;
+}
+
+.dash-welcome {
+    grid-column: 1 / -1;
+}
+
+.dash-stats {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.stat-card {
+    padding: 18px 20px;
+}
+
+.stat-value {
+    font-size: 28px;
+}
+
+.quick-actions-grid {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.dash-recent {
+    grid-column: 2;
+}
+
+.dash-quick-actions {
+    grid-column: 1;
+}
+
+/* ── SOQL Builder: two-column layout ─────────────────────── */
+
+.fs-soql-layout {
+    display: grid !important;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+    overflow: hidden;
+    height: 100%;
+    padding: 20px 24px !important;
+}
+
+.fs-soql-left {
+    overflow-y: auto;
+    height: 100%;
+    padding-right: 4px;
+}
+
+.fs-soql-right {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.fs-query-preview {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.fs-query-pre {
+    flex: 1;
+    max-height: none !important;
+    min-height: 300px;
+    overflow-y: auto;
+}
+
+.fs-field-list {
+    max-height: 280px !important;
+}
+
+.rel-field-list {
+    max-height: 200px !important;
+}
+
+/* ── Metadata Explorer: wider sidebar ────────────────────── */
+
+.fs-explorer-layout {
+    height: calc(100vh - 200px) !important;
+    max-height: none !important;
+}
+
+.explorer-sidebar {
+    width: 280px !important;
+    max-height: none;
+    height: 100%;
+}
+
+.explorer-main {
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* ── Query Runner: taller editor + results ────────────────── */
+
+.fs-runner-layout {
+    display: grid !important;
+    grid-template-rows: 220px 1fr;
+    gap: 16px;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px 24px !important;
+}
+
+.fs-runner-editor .editor-wrapper textarea {
+    height: 160px !important;
+}
+
+.fs-runner-results {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.fs-results-body {
+    max-height: none !important;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* ── Data Loader: two-column layout ──────────────────────── */
+
+.fs-di-layout {
+    display: grid !important;
+    grid-template-columns: 380px 1fr;
+    gap: 20px;
+    align-items: start;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px 24px !important;
+}
+
+.fs-di-config-col {
+    overflow-y: auto;
+    height: 100%;
+    padding-right: 4px;
+}
+
+.fs-di-data-col {
+    overflow-y: auto;
+    height: 100%;
+}
+
+.fs-config-grid {
+    grid-template-columns: 1fr 1fr 90px 70px !important;
+}
+
+.fs-data-textarea {
+    min-height: 200px !important;
+    max-height: 300px !important;
+}
+
+.fs-mapping-table {
+    max-height: 300px !important;
+}
+
+.fs-preview-table {
+    max-height: 250px !important;
+}
+
+.fs-results-list {
+    max-height: 250px !important;
+}
+
+/* ── Schema viewer: full canvas ──────────────────────────── */
+
+.fs-schema-canvas {
+    height: calc(100vh - 180px) !important;
+    max-height: none !important;
+}
+
+/* ── AI Assistant: tall chat ─────────────────────────────── */
+
+.fs-ai-chat {
+    height: calc(100vh - 180px) !important;
+}
+
+.fs-ai-messages {
+    flex: 1;
+    max-height: none !important;
+}
+
+/* ── Package.xml: two-column ─────────────────────────────── */
+
+.fs-package-layout {
+    display: grid !important;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px 24px !important;
+}
+
+.fs-package-left {
+    overflow-y: auto;
+    height: 100%;
+}
+
+.fs-package-right {
+    overflow-y: auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fs-package-code {
+    flex: 1;
+    min-height: 400px;
+    max-height: none !important;
+}
+
+/* ── Status bar ──────────────────────────────────────────── */
+
+#status-bar {
+    padding: 6px 24px;
+}
+
+/* ── New modules: wider subtab nav ───────────────────────── */
+
+.module-subtab-nav {
+    padding: 8px 24px 0;
+}
+
+.module-subtab-nav button {
+    padding: 7px 18px;
+    font-size: 12px;
+}
+
+/* ── Log Debugger: taller log list + detail ──────────────── */
+
+.ld-log-list { max-height: 320px !important; }
+.ld-log-detail { max-height: none !important; flex: 1; }
+.ld-log-parsed { max-height: none !important; }
+
+/* ── Reports & Insights: two-column compare ──────────────── */
+
+.fs-ri-layout {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 24px !important;
+}
+
+/* ── Event Monitor: wider sidebar ────────────────────────── */
+
+.em-sidebar { width: 280px !important; }
+
+/* ── Tool Suite: taller lists ────────────────────────────── */
+
+.ts-item-list { max-height: none !important; flex: 1; overflow-y: auto; }
+.ts-test-list { max-height: 360px !important; }
+.ts-limits-grid { max-height: none !important; grid-template-columns: repeat(4, 1fr) !important; }
+
+/* ── Smock-It: wider config column ──────────────────────── */
+
+.smock-config { width: 300px !important; }
+
